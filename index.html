@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#315b9a">
+<title>مفرداتي | My Vocabulary</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--blue:#315b9a;--bg:#f4f6fa;--card:#fff;--ink:#202938;--muted:#687386;--line:#e1e6ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--blue);color:white;padding:18px max(16px,calc((100% - 900px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}
+header h1{font-size:21px;margin:0}header small{opacity:.85}
+main{max-width:900px;margin:20px auto;padding:0 14px}.tabs{display:flex;gap:8px;overflow:auto;margin-bottom:16px}
+button,.tab{border:0;border-radius:10px;padding:11px 14px;background:#e7edf7;color:#24436f;font-weight:650;cursor:pointer}
+button.primary,.tab.active{background:var(--blue);color:white}button:disabled{opacity:.45;cursor:not-allowed}
+.panel,.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 3px 12px #1b35500a}
+h2{font-size:19px;margin:0 0 14px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#f0f4fb;border-radius:12px;padding:14px}.stat b{display:block;font-size:25px;color:var(--blue)}
+label{display:block;font-weight:650;margin:10px 0 5px}input,textarea,select{width:100%;padding:11px;border:1px solid #cfd7e4;border-radius:10px;font:inherit;background:white}
+textarea{min-height:75px;resize:vertical}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.muted{color:var(--muted);font-size:13px}.word{font-size:32px;text-align:center;font-weight:750;direction:ltr}.meaning{text-align:center;font-size:21px;margin:8px}
+.answer{background:#f5f7fb;border-radius:12px;padding:14px;margin-top:12px}.grade{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.grade button{padding:12px 4px}.danger{background:#fae9e9;color:#9b3030}.good{background:#e4f4e9;color:#176b35}
+.hidden{display:none!important}.wordrow{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:10px 0}.wordrow:last-child{border:0}.ltr{direction:ltr;text-align:left}
+img.preview{max-width:100%;max-height:150px;display:block;margin:10px auto;border-radius:10px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}.grade{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><div><h1>مفرداتي | My Vocabulary</h1><small>مساعدك الشخصي لحفظ الكلمات</small></div><button id="installBtn" class="hidden">تثبيت التطبيق</button></header>
+<main>
+<nav class="tabs">
+<button class="tab active" data-tab="home">الرئيسية</button>
+<button class="tab" data-tab="add">إضافة كلمات</button>
+<button class="tab" data-tab="review">مراجعة</button>
+<button class="tab" data-tab="quiz">اختبار</button>
+<button class="tab" data-tab="library">مكتبتي</button>
+</nav>
+<section id="home" class="view">
+<div class="panel"><h2>ملخص مذاكرتك</h2><div class="stats">
+<div class="stat"><b id="totalCount">0</b><span>كل الكلمات</span></div>
+<div class="stat"><b id="dueCount">0</b><span>مستحقة اليوم</span></div>
+<div class="stat"><b id="deckCount">0</b><span>المجموعات</span></div>
+</div><p class="muted">ابدأ بإضافة كلماتك، ثم راجع الكلمات المستحقة يوميًا.</p>
+<div class="actions"><button class="primary" data-go="add">أضف كلمة</button><button data-go="review">ابدأ المراجعة</button><button data-go="quiz">اختبر نفسك</button></div></div>
+<div class="panel"><h2>طريقة العمل</h2><p>بعد إظهار الإجابة، قيّم تذكّرك: نسيت، صعبة، جيدة، أو سهلة. سيحدد التطبيق موعد المراجعة التالية تلقائيًا.</p><p class="muted">هذه نسخة أولية تحفظ البيانات على نفس الجهاز والمتصفح. المزامنة بين الآيفون والكمبيوتر سنضيفها في مرحلة لاحقة.</p></div>
+</section>
+<section id="add" class="view hidden">
+<div class="panel"><h2>إضافة كلمة جديدة</h2>
+<label>الكلمة الإنجليزية</label><input id="word" class="ltr" placeholder="e.g. achieve">
+<label>المعنى بالعربي</label><input id="meaning" placeholder="يحقق / ينجز">
+<label>مثال بالإنجليزي</label><textarea id="example" class="ltr" placeholder="I want to achieve my goals."></textarea>
+<div class="grid2"><div><label>المجموعة</label><input id="deck" placeholder="General English" value="General English"></div><div><label>صورة للكلمة (اختياري)</label><input id="image" type="file" accept="image/*"></div></div>
+<div class="actions"><button class="primary" id="saveWord">حفظ الكلمة</button><button id="speakWord">اسمع النطق</button></div>
+<p class="muted">النطق يستخدم الأصوات المتاحة في جهازك أو متصفحك. الصورة تحفظ محليًا في هذا الجهاز.</p>
+</div>
+<div class="panel"><h2>إضافة مجموعة كلمات من ملف CSV</h2><p class="muted">الأعمدة بالترتيب: word,meaning,example,deck. يمكنك فتح الملف ببرنامج Excel ثم حفظه بصيغة CSV.</p><input type="file" id="csvFile" accept=".csv,text/csv"><div class="actions"><button id="importCsv">استيراد الملف</button><button id="downloadTemplate">تحميل نموذج CSV</button></div></div>
+</section>
+<section id="review" class="view hidden"><div class="panel"><h2>مراجعة الكلمات</h2><div id="reviewArea"><p class="muted">لا توجد كلمات مستحقة الآن. أضف كلمات أو ارجع لاحقًا.</p></div></div></section>
+<section id="quiz" class="view hidden"><div class="panel"><h2>اختبار عشوائي</h2><p class="muted">اكتب الكلمة الإنجليزية التي تطابق المعنى العربي.</p><div id="quizArea"><button class="primary" id="startQuiz">ابدأ اختبارًا</button></div></div></section>
+<section id="library" class="view hidden"><div class="panel"><h2>مكتبتي</h2><label>تصفية حسب المجموعة</label><select id="deckFilter"><option value="">كل المجموعات</option></select><div id="wordList"></div><div class="actions"><button id="exportJson">نسخة احتياطية JSON</button><label style="margin:0"><input id="importJson" type="file" accept=".json" style="width:auto"> استعادة نسخة JSON</label></div></div></section>
+</main><footer>نسخة أولية مجانية — بياناتك محفوظة محليًا على هذا الجهاز</footer>
+<script src="app.js"></script>
+</body></html>
