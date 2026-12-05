@@ -1,0 +1,10 @@
+{
+  "name": "مفرداتي | My Vocabulary",
+  "short_name": "مفرداتي",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f6fa",
+  "theme_color": "#315b9a",
+  "lang": "ar",
+  "icons": []
+}
