@@ -27,3 +27,82 @@ function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&l
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
 renderHome();renderLibrary();
 let deferredPrompt;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;let b=document.getElementById("installBtn");b.classList.remove("hidden");b.onclick=async()=>{deferredPrompt.prompt();deferredPrompt=null;b.classList.add("hidden")}});
+// Automatic Arabic meaning and English example
+(() => {
+  const wordInput = document.getElementById("word");
+  const meaningInput = document.getElementById("meaning");
+  const exampleInput = document.getElementById("example");
+
+  let timer;
+  let request = 0;
+
+  wordInput.addEventListener("input", () => {
+    clearTimeout(timer);
+    const word = wordInput.value.trim();
+    const token = ++request;
+
+    meaningInput.value = "";
+    exampleInput.value = "";
+
+    if (!word) return;
+
+    timer = setTimeout(async () => {
+      const valid = () =>
+        token === request &&
+        wordInput.value.trim() === word;
+
+      const translate = async () => {
+        try {
+          const url =
+            "https://api.mymemory.translated.net/get?q=" +
+            encodeURIComponent(word) +
+            "&langpair=en%7Car";
+
+          const response = await fetch(url);
+          const data = await response.json();
+
+          if (valid() && !meaningInput.value &&
+              Number(data.responseStatus) === 200) {
+            meaningInput.value =
+              data.responseData.translatedText;
+          }
+        } catch {
+          console.log("Translation unavailable");
+        }
+      };
+
+      const getExample = async () => {
+        try {
+          const response = await fetch(
+            "https://api.dictionaryapi.dev/api/v2/entries/en/" +
+            encodeURIComponent(word)
+          );
+
+          if (!response.ok) return;
+
+          const data = await response.json();
+
+          for (const entry of data) {
+            for (const meaning of entry.meanings) {
+              for (const definition of meaning.definitions) {
+                if (definition.example) {
+                  if (valid() && !exampleInput.value) {
+                    exampleInput.value = definition.example;
+                  }
+                  return;
+                }
+              }
+            }
+          }
+        } catch {
+          console.log("Example unavailable");
+        }
+      };
+
+      await Promise.allSettled([
+        translate(),
+        getExample()
+      ]);
+    }, 700);
+  });
+})();
